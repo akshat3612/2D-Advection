@@ -1,3 +1,9 @@
+---
+geometry: margin=0.6in
+header-includes:
+  - \usepackage{graphicx}
+---
+
 # Project 1, Milestone 1: Serial Advection
 
 ## Introduction
@@ -39,18 +45,35 @@ $$C_{i,j}^{n+1} = \frac{1}{4}(C_{i-1,j}^n + C_{i+1,j}^n + C_{i,j-1}^n + C_{i,j+1
 ## Verification
 
 ### 800 x 800
-![800x800 Snapshots](Advection_Snapshot_800x800.png){width=80%}
+
+\begin{center}
+\includegraphics[width=\textwidth]{Advection_Snapshot_800x800.png}
+\end{center}
+
+\newpage
 
 ### 1600 x 1600
-![1600x1600 Snapshots](Advection_Snapshot_1600x1600.png){width=80%}
+
+\begin{center}
+\includegraphics[width=\textwidth]{Advection_Snapshot_1600x1600.png}
+\end{center}
 
 ### 3200 x 3200
-![3200x3200 Snapshots](Advection_Snapshot_3200x3200.png){width=80%}
+
+\begin{center}
+\includegraphics[width=\textwidth]{Advection_Snapshot_3200x3200.png}
+\end{center}
 
 ### 6400 x 6400
-![6400x6400 Snapshots](Advection_Snapshot_6400x6400.png){width=80%}
 
-**Animation:** [advection3200x3200.gif](advection3200x3200.gif)
+\begin{center}
+\includegraphics[width=\textwidth]{Advection_Snapshot_6400x6400.png}
+\end{center}
+
+---
+
+### Animation: 
+[advection3200x3200.gif](advection3200x3200.gif)
 
 ### Observations
 
@@ -81,5 +104,3 @@ $$C_{i,j}^{n+1} = \frac{1}{4}(C_{i-1,j}^n + C_{i+1,j}^n + C_{i,j-1}^n + C_{i,j+1
 | 1600 x 1600  | 982.76                      | 23.56                |
 | 3200 x 3200  | 1001.12                     | 185.10               |
 | 6400 x 6400  | 1038.45                     | 1427.77              |
-
----
