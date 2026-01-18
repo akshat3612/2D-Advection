@@ -10,9 +10,9 @@ void gaussian_initialization(int n, double C_n[n+2][n+2], double L, double dx){
     // Grid points starting from -L/2 to L/2 vboth on x and y axis.
     // dx = dy
     for(int i = 1; i <= n; i++){
-        double x_i = -(L / 2) + i * dx ;
+        double x_i = -(L / 2) + (i-1) * dx ;
         for(int j = 1; j <= n; j++){
-            double y_j = -(L / 2) + j * dx ;
+            double y_j = -(L / 2) + (j-1) * dx ;
             double val = exp(-100 * ((x_i * x_i) + (y_j * y_j) ));
             C_n[i][j] = val;
         }
@@ -22,12 +22,12 @@ void gaussian_initialization(int n, double C_n[n+2][n+2], double L, double dx){
 void update_ghost(int N, double C_n[N+2][N+2]){
 
     //Left and Right Border Ghost Cell
-    for(int i = 1; i <= N; i++){
+    for(int i = 0; i <= N+1; i++){
         C_n[i][0] = C_n[i][N];
         C_n[i][N+1] = C_n[i][1];
     }
     //Top and Bottom Border Ghost Cell
-    for(int j = 1; j <= N; j++){
+    for(int j = 0; j <= N+1; j++){
         C_n[0][j] = C_n[N][j];
         C_n[N+1][j] = C_n[1][j];
     }
@@ -91,7 +91,7 @@ void lax_solver(int N, double L, double T, double u, double v, int nThreads){
         //     if(n ==(NT-1))sprintf(file,"%ix%i/final.bin", N, N);
         //     // printf("%s \n",file);
         //     FILE *datafile = fopen(file,"wb");
-        //     for (int i = 0; i < N; i++) {
+        //     for (int i = 1; i <= N; i++) {
         //         fwrite(C_n1[i], sizeof(double), N, datafile);
         //     }
         //     fclose(datafile);

@@ -116,7 +116,7 @@ void first_order_upwind(int N, double L, double T, double u, double v, int nThre
         //     if(n ==(NT-1))sprintf(file,"%ix%i/final.bin", N, N);
         //     // printf("%s \n",file);
         //     FILE *datafile = fopen(file,"wb");
-        //     for (int i = 0; i < N; i++) {
+        //     for (int i = 1; i <= N; i++) {
         //         fwrite(C_n1[i], sizeof(double), N, datafile);
         //     }
         //     fclose(datafile);
