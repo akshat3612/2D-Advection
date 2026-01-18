@@ -37,7 +37,8 @@ header-includes:
 | Total Time (T) | 1.0 s |
 | Initial Condition | $C(x,y,0) = e^{-100(x^2 + y^2)}$ |
 | Grid Spacing | $\delta x = L/(N-1)$ |
-| Time Step | $\delta t = 0.25 \cdot \delta x / \sqrt{u^2 + v^2}$ |
+| Time Step (Lax and First-Order Upwind) | $\delta t = 0.25 \cdot \delta x / \sqrt{u^2 + v^2}$ |
+| Time Step (Second-Order Upwind) | $\delta t = 0.05 \cdot \delta x / \sqrt{u^2 + v^2}$ |
 
 ---
 
@@ -117,7 +118,7 @@ For each solver, three images are shown using parameters: L=1.0m, u=v=1.0 m/s, T
 
 ## Performance
 
-### Table 1: Strong Scaling - Lax Method (3200 x 3200)
+### Table 1: Scaling - Lax Method (3200 x 3200)
 
 | Cores | Problem Size | Grind Rate (x ${10^9}$ cells/sec) | Parallel Speedup |
 |:-----:|:------------:|:----------------------------:|:----------------:|
@@ -132,7 +133,7 @@ For each solver, three images are shown using parameters: L=1.0m, u=v=1.0 m/s, T
 
 ---
 
-### Table 2: Strong Scaling - Lax Method (200 x 200)
+### Table 2: Scaling - Lax Method (200 x 200)
 
 | Cores | Problem Size | Grind Rate (x ${10^9}$ cells/sec) | Parallel Speedup |
 |:-----:|:------------:|:----------------------------:|:----------------:|
@@ -149,7 +150,7 @@ For each solver, three images are shown using parameters: L=1.0m, u=v=1.0 m/s, T
 
 \newpage
 
-### Table 3: Weak Scaling - Lax Method
+### Table 3: Scaling - Lax Method for Specified Cores and Problem-Size
 
 | Cores | Problem Size     | Grind Rate (x ${10^9}$ cells/sec) |
 |:-----:|:----------------:|:----------------------------:|
@@ -172,7 +173,7 @@ For each solver, three images are shown using parameters: L=1.0m, u=v=1.0 m/s, T
 | 3200 x 3200  | First-Order Upwind   | 7.844                        | 23.62              |
 | 3200 x 3200  | Second-Order Upwind  | 7.428                        | 24.95              |
 
-**Table 4 Analysis**: All three methods achieve similar grind rates (~7.5 x 10^9 cells/sec) at 32 cores. First-order upwind is slightly faster due to fewer arithmetic operations per cell. Second-order upwind is slightly slower because it accesses more neighbor cells (requires 2 ghost cell layers) and performs more floating-point operations. Despite similar performance, second-order upwind provides superior accuracy with significantly less numerical diffusion.
+**Table 4 Analysis**: All three methods achieve similar grind rates (~7.5 x 10^9 cells/sec) at 32 cores and Time Step:  $\delta t = 0.25 \cdot \delta x / \sqrt{u^2 + v^2}$. First-order upwind is slightly faster due to fewer arithmetic operations per cell. Second-order upwind is slightly slower because it accesses more neighbor cells (requires 2 ghost cell layers) and performs more floating-point operations. Despite similar performance, second-order upwind provides superior accuracy with significantly less numerical diffusion.
 
 ---
 

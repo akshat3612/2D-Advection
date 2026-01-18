@@ -1,0 +1,22 @@
+Method,Cores,Problem Size,Compiler Flags,Grind Rate (x10^9 cells/sec),Parallel Speedup
+Lax,1,3200x3200,-O3 -fopenmp,0.633,1.00
+Lax,2,3200x3200,-O3 -fopenmp,1.155,1.83
+Lax,4,3200x3200,-O3 -fopenmp,2.477,3.91
+Lax,8,3200x3200,-O3 -fopenmp,2.767,4.37
+Lax,16,3200x3200,-O3 -fopenmp,4.269,6.75
+Lax,32,3200x3200,-O3 -fopenmp,7.863,12.43
+Lax,1,200x200,-O3 -fopenmp,0.827,1.00
+Lax,2,200x200,-O3 -fopenmp,1.436,1.74
+Lax,4,200x200,-O3 -fopenmp,2.419,2.92
+Lax,8,200x200,-O3 -fopenmp,3.566,4.31
+Lax,16,200x200,-O3 -fopenmp,4.107,4.97
+Lax,32,200x200,-O3 -fopenmp,2.280,2.76
+Lax,1,800x800,-O3 -fopenmp,0.876,--
+Lax,2,1600x1600,-O3 -fopenmp,1.224,--
+Lax,4,3200x3200,-O3 -fopenmp,2.477,--
+Lax,8,6400x6400,-O3 -fopenmp,2.591,--
+Lax,16,12800x12800,-O3 -fopenmp,3.748,--
+Lax,32,25600x25600,-O3 -fopenmp,5.814,--
+Lax,32,3200x3200,-O3 -fopenmp,7.650,--
+First Order,32,3200x3200,-O3 -fopenmp,7.844,--
+Second Order,32,3200x3200,-O3 -fopenmp,7.428,--
