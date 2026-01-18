@@ -48,7 +48,7 @@ void second_order_upwind(int N, double L, double T, double u, double v, int nThr
     }
 
     // check the initial Computed Values
-    printf("First Order Upwind Scheme with %i Cores \n",nThreads);
+    printf("Second Order Upwind Scheme with %i Cores \n",nThreads);
     printf("N x N = %i * %i\n", N, N);
     printf("dx = %f \n",dx);
     printf("dt = %f \n",dt);
