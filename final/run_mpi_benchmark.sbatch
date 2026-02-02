@@ -2,33 +2,37 @@
 #SBATCH --job-name=mpi_benchmark
 #SBATCH --output=/home/singhania/hpc/project1_final/out/%j.%N.stdout
 #SBATCH --error=/home/singhania/hpc/project1_final/out/%j.%N.stderr
+#SBATCH --chdir=/home/singhania/hpc/project1_final
 #SBATCH --account=mpcs51087
 #SBATCH --partition=caslake
+#SBATCH --nodes=16
+#SBATCH --ntasks-per-node=1
 #SBATCH --time=30:00
 
-module purge
-module load openmpi
+# Set path to MPI
+export PATH=/software/mpich-4.1.2-el8-x86_64+gcc-12.2.0/bin:$PATH
+export LD_LIBRARY_PATH=/software/mpich-4.1.2-el8-x86_64+gcc-12.2.0/lib:$LD_LIBRARY_PATH
 
 echo "=== MPI-Only Benchmarks ==="
 
-# 1 node, 1 rank
-echo "MPI: 1 node, 1x1 grid"
-srun --nodes=1 --ntasks=1 ./advection_mpi
+# 1 rank
+echo "MPI: 1 rank"
+mpirun -np 1 ./advection_mpi
 
-# 2 nodes, 2 ranks (2x1 grid)
-echo "MPI: 2 nodes, 2x1 grid"
-srun --nodes=2 --ntasks=2 ./advection_mpi
+# 2 ranks
+echo "MPI: 2 ranks"
+mpirun -np 2 ./advection_mpi
 
-# 4 nodes, 4 ranks (2x2 grid)
-echo "MPI: 4 nodes, 2x2 grid"
-srun --nodes=4 --ntasks=4 ./advection_mpi
+# 4 ranks
+echo "MPI: 4 ranks"
+mpirun -np 4 ./advection_mpi
 
-# 9 nodes, 9 ranks (3x3 grid)
-echo "MPI: 9 nodes, 3x3 grid"
-srun --nodes=9 --ntasks=9 ./advection_mpi
+# 9 ranks
+echo "MPI: 9 ranks"
+mpirun -np 9 ./advection_mpi
 
-# 16 nodes, 16 ranks (4x4 grid)
-echo "MPI: 16 nodes, 4x4 grid"
-srun --nodes=16 --ntasks=16 ./advection_mpi
+# 16 ranks
+echo "MPI: 16 ranks"
+mpirun -np 16 ./advection_mpi
 
 echo "MPI benchmarks complete!"

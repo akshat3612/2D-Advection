@@ -9,9 +9,6 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --time=30:00
 
-module purge
-module load gcc
-
 export OMP_PROC_BIND=true
 export OMP_PLACES=cores
 
@@ -20,7 +17,7 @@ echo "=== OpenMP-Only Benchmarks ==="
 for threads in 1 2 4 9 16; do
     echo "OpenMP: $threads threads"
     export OMP_NUM_THREADS=$threads
-    ./advection_omp
+    ./advection_omp 4000 1 1 $threads
 done
 
 echo "OpenMP benchmarks complete!"
