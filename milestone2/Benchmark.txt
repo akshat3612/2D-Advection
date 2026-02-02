@@ -1,0 +1,237 @@
+ssh singhania@midway3.rcc.uchicago.edu
+
+scp advection_lax.c run_advection_lax.sbatch advection_first.c advection_second.c singhania@midway3.rcc.uchicago.edu:~/hpc/project1_final
+
+
+sbatch run_advection_lax.sbatch
+
+squeue -u singhania
+
+watch -n 2 squeue -u singhania
+
+cat 44223936.midway3-0049.stdout
+
+pandoc milestone2_report.md -o milestone2_report.pdf --pdf-engine=xelatex
+
+
+
+
+
+Running 200x200...
+Lax Solver with 1 Cores 
+N x N = 200 * 200
+dx = 0.005025 
+dt = 0.000888 
+NT = 1125 
+invDist = 0.707107 
+Total Time Taken: 0.054382 seconds
+Grind Rate: 0.827480 x 10^9 [cells/sec]
+
+Running 800x800...
+Lax Solver with 1 Cores 
+N x N = 800 * 800
+dx = 0.001252 
+dt = 0.000221 
+NT = 4519 
+invDist = 0.707107 
+Total Time Taken: 3.300494 seconds
+Grind Rate: 0.876281 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Lax Solver with 1 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 292.876087 seconds
+Grind Rate: 0.632701 x 10^9 [cells/sec]
+
+
+
+Running 200x200...
+Lax Solver with 2 Cores 
+N x N = 200 * 200
+dx = 0.005025 
+dt = 0.000888 
+NT = 1125 
+invDist = 0.707107 
+Total Time Taken: 0.031336 seconds
+Grind Rate: 1.436053 x 10^9 [cells/sec]
+
+Running 800x800...
+Lax Solver with 2 Cores 
+N x N = 1600 * 1600
+dx = 0.000625 
+dt = 0.000111 
+NT = 9045 
+invDist = 0.707107 
+Total Time Taken: 18.912229 seconds
+Grind Rate: 1.224351 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Lax Solver with 2 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 160.496630 seconds
+Grind Rate: 1.154560 x 10^9 [cells/sec]
+
+
+
+
+Running 200x200...
+Lax Solver with 4 Cores 
+N x N = 200 * 200
+dx = 0.005025 
+dt = 0.000888 
+NT = 1125 
+invDist = 0.707107 
+Total Time Taken: 0.018606 seconds
+Grind Rate: 2.418606 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Lax Solver with 4 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 74.820732 seconds
+Grind Rate: 2.476627 x 10^9 [cells/sec]
+
+
+
+Running 200x200...
+Lax Solver with 8 Cores 
+N x N = 200 * 200
+dx = 0.005025 
+dt = 0.000888 
+NT = 1125 
+invDist = 0.707107 
+Total Time Taken: 0.012620 seconds
+Grind Rate: 3.565883 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Lax Solver with 8 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 66.962018 seconds
+Grind Rate: 2.767286 x 10^9 [cells/sec]
+
+Running 6400x6400...
+Lax Solver with 8 Cores 
+N x N = 6400 * 6400
+dx = 0.000156 
+dt = 0.000028 
+NT = 36198 
+invDist = 0.707107 
+Total Time Taken: 572.341611 seconds
+Grind Rate: 2.590533 x 10^9 [cells/sec]
+
+
+
+
+Running 200x200...
+Lax Solver with 16 Cores 
+N x N = 200 * 200
+dx = 0.005025 
+dt = 0.000888 
+NT = 1125 
+invDist = 0.707107 
+Total Time Taken: 0.010957 seconds
+Grind Rate: 4.106778 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Lax Solver with 16 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 43.405606 seconds
+Grind Rate: 4.269104 x 10^9 [cells/sec]
+
+Running 12800x12800...
+Lax Solver with 16 Cores 
+N x N = 12800 * 12800
+dx = 0.000078 
+dt = 0.000014 
+NT = 72402 
+invDist = 0.707107 
+Total Time Taken: 3164.951732 seconds
+Grind Rate: 3.748033 x 10^9 [cells/sec]
+
+
+
+Running 200x200...
+Lax Solver with 32 Cores 
+N x N = 200 * 200
+dx = 0.005025 
+dt = 0.000888 
+NT = 1125 
+invDist = 0.707107 
+Total Time Taken: 0.019737 seconds
+Grind Rate: 2.279936 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Lax Solver with 32 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 23.565655 seconds
+Grind Rate: 7.863267 x 10^9 [cells/sec]
+
+Running 12800x12800...
+Lax Solver with 32 Cores 
+N x N = 12800 * 12800
+dx = 0.000078 
+dt = 0.000014 
+NT = 72402 
+invDist = 0.707107 
+Total Time Taken: 2040.396864 seconds
+Grind Rate: 5.813743 x 10^9 [cells/sec]
+
+
+
+
+
+
+Running LAX 3200x3200...
+Lax Solver with 32 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 24.223364 seconds
+Grind Rate: 7.649765 x 10^9 [cells/sec]
+
+Running First order 3200x3200...
+First Order Upwind Scheme with 32 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 23.624623 seconds
+Grind Rate: 7.843640 x 10^9 [cells/sec]
+
+Running 3200x3200...
+Second Order Upwind Scheme with 32 Cores 
+N x N = 3200 * 3200
+dx = 0.000313 
+dt = 0.000055 
+NT = 18096 
+invDist = 0.707107 
+Total Time Taken: 24.947797 seconds
+Grind Rate: 7.427631 x 10^9 [cells/sec]
+
+

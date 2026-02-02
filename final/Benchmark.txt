@@ -122,8 +122,8 @@ dx = 0.000250
 dt = 0.000100 
 NT = 10000 
 nl x nl = 4000 * 4000
-=Total execution time: 40.396185 seconds
-Grind Rate: 3.960770 x 10^9 [cells/sec]
+=Total execution time: 35.578698 seconds
+Grind Rate: 4.497073 x 10^9 [cells/sec]
 
 Hybrid: 2 nodes, 2x1 grid, 16 threads/node
 Lax Solver with 16 Cores 
@@ -132,8 +132,8 @@ dx = 0.000250
 dt = 0.000100 
 NT = 10000 
 nl x nl = 2000 * 2000
-=Total execution time: 19.401753 seconds
-Grind Rate: 8.246678 x 10^9 [cells/sec]
+=Total execution time: 16.978740 seconds
+Grind Rate: 9.423550 x 10^9 [cells/sec]
 
 Hybrid: 4 nodes, 2x2 grid, 16 threads/node
 Lax Solver with 16 Cores 
@@ -142,8 +142,8 @@ dx = 0.000250
 dt = 0.000100 
 NT = 10000 
 nl x nl = 2000 * 2000
-=Total execution time: 8.472616 seconds
-Grind Rate: 18.884368 x 10^9 [cells/sec]
+=Total execution time: 8.188893 seconds
+Grind Rate: 19.538661 x 10^9 [cells/sec]
 
 Hybrid: 9 nodes, 3x3 grid, 16 threads/node
 Lax Solver with 16 Cores 
@@ -152,8 +152,8 @@ dx = 0.000250
 dt = 0.000100 
 NT = 10000 
 nl x nl = 1332 * 1332
-=Total execution time: 3.858896 seconds
-Grind Rate: 41.462641 x 10^9 [cells/sec]
+=Total execution time: 3.839174 seconds
+Grind Rate: 41.675634 x 10^9 [cells/sec]
 
 Hybrid: 16 nodes, 4x4 grid, 16 threads/node
 Lax Solver with 16 Cores 
@@ -162,9 +162,7 @@ dx = 0.000250
 dt = 0.000100 
 NT = 10000 
 nl x nl = 1000 * 1000
-=Total execution time: 3.212367 seconds
-Grind Rate: 49.807504 x 10^9 [cells/sec]
+=Total execution time: 3.190527 seconds
+Grind Rate: 50.148455 x 10^9 [cells/sec]
 
 Hybrid benchmarks complete!
-
-

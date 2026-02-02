@@ -1,5 +1,5 @@
 ---
-geometry: margin=0.6in
+geometry: margin=0.65in
 header-includes:
   - \usepackage{graphicx}
   - \usepackage{float}
@@ -110,11 +110,11 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 | OpenMP-Only | 1 | 1 | 4 | 73.085 | 2.189 |
 | OpenMP-Only | 1 | 1 | 9 | 40.820 | 3.920 |
 | OpenMP-Only | 1 | 1 | 16 | 33.511 | 4.774 |
-| Hybrid | 1 | 1 | 16 | 40.396 | 3.961 |
-| Hybrid | 2 | 2x1 | 16 | 19.402 | 8.247 |
-| Hybrid | 4 | 2x2 | 16 | 8.473 | 18.884 |
-| Hybrid | 9 | 3x3 | 16 | 3.859 | 41.463 |
-| Hybrid | 16 | 4x4 | 16 | 3.212 | 49.808 |
+| Hybrid | 1 | 1 | 16 | 35.579 | 4.497 |
+| Hybrid | 2 | 2x1 | 16 | 16.979 | 9.424 |
+| Hybrid | 4 | 2x2 | 16 | 8.189 | 19.539 |
+| Hybrid | 9 | 3x3 | 16 | 3.839 | 41.676 |
+| Hybrid | 16 | 4x4 | 16 | 3.191 | 50.148 |
 
 ---
 
@@ -150,25 +150,23 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 
 | Nodes | Grid | Threads/Node | Total Cores | Execution Time (s) | Grind Rate ($\times 10^9$ cells/sec) | Speedup vs Serial |
 |:-----:|:----:|:------------:|:-----------:|:------------------:|:------------------------------------:|:-----------------:|
-| 1 | 1 | 16 | 16 | 40.396 | 3.961 | 6.09 |
-| 2 | 2x1 | 16 | 32 | 19.402 | 8.247 | 12.69 |
-| 4 | 2x2 | 16 | 64 | 8.473 | 18.884 | 29.05 |
-| 9 | 3x3 | 16 | 144 | 3.859 | 41.463 | 63.78 |
-| 16 | 4x4 | 16 | 256 | 3.212 | 49.808 | 76.61 |
+| 1 | 1 | 16 | 16 | 35.579 | 4.497 | 6.92 |
+| 2 | 2x1 | 16 | 32 | 16.979 | 9.424 | 14.49 |
+| 4 | 2x2 | 16 | 64 | 8.189 | 19.539 | 30.05 |
+| 9 | 3x3 | 16 | 144 | 3.839 | 41.676 | 64.11 |
+| 16 | 4x4 | 16 | 256 | 3.191 | 50.148 | 77.12 |
 
 **Hybrid Analysis**: The hybrid implementation achieves the best overall performance, reaching 49.81 × $10^9$ cells/sec with 16 nodes. The combination of MPI for inter-node communication and OpenMP for intra-node parallelism leverages the strengths of both models: MPI provides scalable distributed memory parallelism while OpenMP efficiently utilizes the 16 cores within each node without the overhead of additional MPI communication. The speedup of 76.61x over serial (using 256 total cores) represents 29.9% parallel efficiency, which is reasonable given the communication overhead at this scale and the memory-bound nature of the computation.
 
 ---
 
-\newpage
-
 ## Fastest Runtime
 
 **Best Configuration:** Hybrid MPI+OpenMP with 16 nodes, 4x4 grid, 16 threads per node (256 total cores)
 
-**Execution Time:** 3.212 seconds
+**Execution Time:** 3.191 seconds
 
-**Grind Rate:** 49.81 × $10^9$ cells/sec
+**Grind Rate:** 50.15 × $10^9$ cells/sec
 
 ---
 
@@ -181,9 +179,9 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 
 2. **MPI Scaling**: Achieves 17.47x speedup with 16 ranks (109.2% efficiency). Superior to OpenMP due to distributed memory bandwidth—each rank has dedicated access to its node's memory system. Super-linear scaling at higher core counts is attributed to improved cache utilization as subdomain sizes decrease.
 
-3. **Hybrid Scaling**: Achieves the best performance with 49.81 × $10^9$ cells/sec using 16 nodes × 16 threads. The 76.61x speedup over serial demonstrates effective combination of both parallelization strategies.
+3. **Hybrid Scaling**: Achieves the best performance with 50.15 × $10^9$ cells/sec using 16 nodes × 16 threads. The 77.12x speedup over serial demonstrates effective combination of both parallelization strategies.
 
-4. **Best Performance**: Hybrid configuration with 16 nodes (4x4 grid) and 16 threads per node, achieving 3.212 seconds execution time.
+4. **Best Performance**: Hybrid configuration with 16 nodes (4x4 grid) and 16 threads per node, achieving 3.191 seconds execution time.
 
 ### Implementation Optimizations
 
