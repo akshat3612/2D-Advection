@@ -1,10 +1,3 @@
----
-geometry: margin=0.6in
-header-includes:
-  - \usepackage{graphicx}
-  - \usepackage{float}
----
-
 # Project 1, Final: Hybrid MPI-OpenMP Advection Solver
 
 ## Introduction
@@ -48,45 +41,6 @@ header-includes:
 ## Verification
 
 For each solver configuration, three snapshots are shown at t=0.0, t=0.5, and t=1.0 using the parameters from Table 1 at resolution 4000 x 4000. The spatially-varying velocity field $(u = \sqrt{2}y, v = -\sqrt{2}x)$ creates a rotational flow that should rotate the initial rectangular pulse around the origin.
-
-### Serial Lax (N = 4000)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_Serial_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 1:** Serial Lax solver at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### OpenMP Parallel Lax (N = 4000, 1 node, 16 cores)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_Parallel_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 2:** OpenMP Lax solver (16 threads) at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### MPI Parallel Lax (N = 4000, 4 nodes, 1 core per node)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_MPI_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 3:** MPI Lax solver (4 ranks, 2x2 grid) at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### Hybrid MPI+OpenMP Lax (N = 4000, 16 nodes, 16 cores per node)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_Hybrid_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 4:** Hybrid Lax solver (16 ranks × 16 threads) at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### Verification Observations
-
-1. **Rotational Flow**: The rectangular pulse rotates around the origin as expected from the velocity field $(u = \sqrt{2}y, v = -\sqrt{2}x)$
-2. **Periodic Boundaries**: The pulse correctly wraps around domain edges via periodic boundary conditions
-3. **Numerical Diffusion**: The Lax scheme shows characteristic diffusion, with the pulse spreading over time
-4. **Parallel Correctness**: All parallel implementations (OpenMP, MPI, Hybrid) produce identical results to the serial version, confirming correctness
 
 ---
 
