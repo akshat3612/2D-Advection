@@ -156,7 +156,7 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 | 9 | 3x3 | 16 | 144 | 3.839 | 41.676 | 64.11 |
 | 16 | 4x4 | 16 | 256 | 3.191 | 50.148 | 77.12 |
 
-**Hybrid Analysis**: The hybrid implementation achieves the best overall performance, reaching 49.81 × $10^9$ cells/sec with 16 nodes. The combination of MPI for inter-node communication and OpenMP for intra-node parallelism leverages the strengths of both models: MPI provides scalable distributed memory parallelism while OpenMP efficiently utilizes the 16 cores within each node without the overhead of additional MPI communication. The speedup of 76.61x over serial (using 256 total cores) represents 29.9% parallel efficiency, which is reasonable given the communication overhead at this scale and the memory-bound nature of the computation.
+**Hybrid Analysis**: The hybrid implementation achieves the best overall performance, reaching 50.15 × $10^9$ cells/sec with 16 nodes. The combination of MPI for inter-node communication and OpenMP for intra-node parallelism leverages the strengths of both models: MPI provides scalable distributed memory parallelism while OpenMP efficiently utilizes the 16 cores within each node without the overhead of additional MPI communication. The speedup of 76.61x over serial (using 256 total cores) represents 29.9% parallel efficiency, which is reasonable given the communication overhead at this scale and the memory-bound nature of the computation.
 
 ---
 
