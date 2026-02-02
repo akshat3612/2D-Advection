@@ -3,7 +3,7 @@
 #include <string.h>
 #include <math.h>
 #include <mpi.h>
-// #include <omp.h>
+#include <omp.h>
 
 void gaussian_initialization(int x_size, int y_size, double C_n[y_size+2][x_size+2],int x_start, int x_end, int y_start, int y_end, double L, double dx){
 
@@ -132,7 +132,7 @@ void lax_solver(int x_start, int x_end, int y_start, int y_end, int size, int nT
     double start_time = MPI_Wtime();
     for(int n = 0; n < NT; n++){
         update_ghost(y_size, x_size, C_n, mype, nproc, stat);
-        // #pragma omp parallel for schedule(static) num_threads(nThreads), default(none), shared(C_n,C_n1,V_n,U_n,N,rightCoeff,y_start,y_end,x_start,x_end)
+        #pragma omp parallel for schedule(static) num_threads(nThreads), default(none), shared(C_n,C_n1,V_n,U_n,N,rightCoeff,y_start,y_end,x_start,x_end)
         for(int i = y_start; i <= y_end; i++){
 
             int local_i = i - y_start + 1;
