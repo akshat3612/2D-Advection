@@ -1,11 +1,4 @@
----
-geometry: margin=0.65in
-header-includes:
-  - \usepackage{graphicx}
-  - \usepackage{float}
----
-
-# Project: Hybrid MPI-OpenMP 2D-Advection Solver
+# Project 1, Final: Hybrid MPI-OpenMP Advection Solver
 
 ## Introduction
 
@@ -38,7 +31,7 @@ header-includes:
 | Velocity v | $-\sqrt{2} \cdot x$ |
 | Grid Size (N) | 4000 |
 | Grid Spacing | $\delta x = L/(N-1)$ |
-| Time Step (Performance) | $\delta t = 10^{-4}$ |
+| Time Step | $\delta t = 10^{-4}$ |
 | Number of Timesteps (NT) | 10,000 |
 | Boundary Condition | Periodic |
 | Initial Condition | $C(x,y,0) = 1$ for $x \in [-0.5, 0.5]$, $y \in [-0.1, 0.1]$; 0 elsewhere |
@@ -48,47 +41,6 @@ header-includes:
 ## Verification
 
 For each solver configuration, three snapshots are shown at t=0.0, t=0.5, and t=1.0 using the parameters from Table 1 at resolution 4000 x 4000. The spatially-varying velocity field $(u = \sqrt{2}y, v = -\sqrt{2}x)$ creates a rotational flow that should rotate the initial rectangular pulse around the origin.
-
-### Serial Lax (N = 4000)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_Serial_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 1:** Serial Lax solver at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### OpenMP Parallel Lax (N = 4000, 1 node, 16 cores)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_Parallel_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 2:** OpenMP Lax solver (16 threads) at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### MPI Parallel Lax (N = 4000, 4 nodes, 1 core per node)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_MPI_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 3:** MPI Lax solver (4 ranks, 2x2 grid) at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-### Hybrid MPI+OpenMP Lax (N = 4000, 16 nodes, 16 cores per node)
-
-\begin{center}
-\includegraphics[width=0.8\textwidth]{Advection_lax_Hybrid_Snapshot_4000x4000.png}
-\end{center}
-
-**Figure 4:** Hybrid Lax solver (16 ranks × 16 threads) at t=0.0 (left), t=0.5 (center), t=1.0 (right)
-
-
-
-### Verification Observations
-
-1. **Rotational Flow**: The rectangular pulse rotates around the origin as expected from the velocity field $(u = \sqrt{2}y, v = -\sqrt{2}x)$
-2. **Periodic Boundaries**: The pulse correctly wraps around domain edges via periodic boundary conditions
-3. **Numerical Diffusion**: The Lax scheme shows characteristic diffusion, with the pulse spreading over time
-4. **Parallel Correctness**: All parallel implementations (OpenMP, MPI, Hybrid) produce identical results to the serial version, confirming correctness
 
 ---
 
@@ -128,7 +80,7 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 | 9 | 40.820 | 3.920 | 6.03 | 67.0% |
 | 16 | 33.511 | 4.774 | 7.34 | 45.9% |
 
-**OpenMP Analysis**: The OpenMP implementation achieves 7.34x speedup with 16 cores (45.9% parallel efficiency). The sub-linear scaling is expected due to memory bandwidth limitations on a shared-memory system - as more cores compete for the same memory bus, contention increases. The stencil computation is memory-bound, making it particularly sensitive to bandwidth saturation.
+**OpenMP Analysis**: The OpenMP implementation achieves 7.34x speedup with 16 cores (45.9% parallel efficiency). The sub-linear scaling is expected due to memory bandwidth limitations on a shared-memory system—as more cores compete for the same memory bus, contention increases. The stencil computation is memory-bound, making it particularly sensitive to bandwidth saturation.
 
 ---
 
@@ -142,7 +94,7 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 | 9 | 3x3 | 27.073 | 5.910 | 9.56 | 106.2% |
 | 16 | 4x4 | 14.811 | 10.803 | 17.47 | 109.2% |
 
-**MPI Analysis**: The MPI-only implementation achieves 17.47x speedup with 16 ranks (109.2% parallel efficiency). The super-linear scaling observed at higher core counts is due to improved cache utilization - as the per-rank subdomain fits better in the processor's cache hierarchy (L1/L2/L3), cache hit rates increase significantly. Each rank has dedicated memory bandwidth on its own node, eliminating the memory contention that limits shared-memory parallelism. The communication overhead from ghost cell exchanges is modest compared to the computational work, especially with the 2D domain decomposition that minimizes surface-to-volume ratio.
+**MPI Analysis**: The MPI-only implementation achieves 17.47x speedup with 16 ranks (109.2% parallel efficiency). The super-linear scaling observed at higher core counts is due to improved cache utilization—as the per-rank subdomain fits better in the processor's cache hierarchy (L1/L2/L3), cache hit rates increase significantly. Each rank has dedicated memory bandwidth on its own node, eliminating the memory contention that limits shared-memory parallelism. The communication overhead from ghost cell exchanges is modest compared to the computational work, especially with the 2D domain decomposition that minimizes surface-to-volume ratio.
 
 ---
 
@@ -156,9 +108,11 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 | 9 | 3x3 | 16 | 144 | 3.839 | 41.676 | 64.11 |
 | 16 | 4x4 | 16 | 256 | 3.191 | 50.148 | 77.12 |
 
-**Hybrid Analysis**: The hybrid implementation achieves the best overall performance, reaching 50.15 × $10^9$ cells/sec with 16 nodes. The combination of MPI for inter-node communication and OpenMP for intra-node parallelism leverages the strengths of both models: MPI provides scalable distributed memory parallelism while OpenMP efficiently utilizes the 16 cores within each node without the overhead of additional MPI communication. The speedup of 77.12x over serial (using 256 total cores) represents 29.9% parallel efficiency, which is reasonable given the communication overhead at this scale and the memory-bound nature of the computation.
+**Hybrid Analysis**: The hybrid implementation achieves the best overall performance, reaching 50.15 × $10^9$ cells/sec with 16 nodes. The combination of MPI for inter-node communication and OpenMP for intra-node parallelism leverages the strengths of both models: MPI provides scalable distributed memory parallelism while OpenMP efficiently utilizes the 16 cores within each node without the overhead of additional MPI communication. The speedup of 77.12x over serial (using 256 total cores) represents 30.1% parallel efficiency, which is reasonable given the communication overhead at this scale and the memory-bound nature of the computation.
 
 ---
+
+\newpage
 
 ## Fastest Runtime
 
@@ -170,6 +124,21 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 
 ---
 
+## Makefile Usage
+
+```
+make all         # Build everything
+make omp         # Build OpenMP only
+make mpi         # Build MPI only
+make hybrid      # Build Hybrid only
+
+make run_omp     # Run OpenMP (4 threads)
+make run_mpi     # Run MPI (4 ranks)
+make run_hybrid  # Run Hybrid (4 ranks x 16 threads)
+
+make clean       # Remove executables
+make cleanall    # Remove everything
+```
 
 ## Summary
 
@@ -187,7 +156,8 @@ All performance measurements use N=4000, $\delta t = 10^{-4}$, NT=10,000, with I
 
 - Contiguous memory allocation for cache efficiency
 - `restrict` pointers to enable compiler optimizations
-- Non-blocking MPI communication overlapped with computation where possible
+- 2D domain decomposition minimizing surface-to-volume ratio
 - Static OpenMP scheduling for predictable workload distribution
+- `MPI_Sendrecv` for deadlock-free ghost cell exchange
 
 ---
