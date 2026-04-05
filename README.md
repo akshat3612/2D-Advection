@@ -1,9 +1,25 @@
-# Project 1, Final: Hybrid MPI-OpenMP Advection Solver
+# Project: Hybrid MPI-OpenMP 2D-Advection Solver
 
 ## Introduction
 
 **Name:** Akshat Singhania  
 **CNET ID:** singhania
+
+A hybrid MPI-OpenMP solver for the 2D advection equation using the Lax method, with serial, shared-memory, distributed-memory, and hybrid parallel implementations benchmarked on Midway3.
+
+### Numerical Methods
+
+- Lax – stabilized FTCS finite difference scheme
+- First-order Upwind – directional differencing based on velocity sign
+- Second-order Upwind – higher-accuracy directional scheme (requires 2 ghost cell layers)
+
+
+### Parallel Strategy
+
+- OpenMP: parallelizes inner loop over grid rows with default(none) scoping
+- MPI: square domain decomposition across ranks (e.g. 4×4 grid for 16 ranks)
+- Hybrid: one MPI rank per node, 16 OpenMP threads per rank; run with --bind-to=none
+
 
 ### System Configuration
 
